@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{tikz}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% 固定宽度的居中 BOX
+% #1=维度名  #2=说明  #3=左端标签  #4=右端标签
+\newcommand{\tlxscale}[4]{%
+  \vspace{5mm}
+  \begin{center}
+    \begin{minipage}{13cm}
+      \textbf{#1}\quad{#2}
+      \vspace{5mm}
+
+      \centering
+      \begin{tikzpicture}
+        \draw[thick] (0,0) -- (12,0);
+        \foreach \i in {0,1,...,20} {
+          \draw (\i*0.6, -0.12) -- (\i*0.6, 0.12);
+        }
+        \node[below,font=\small] at (0,-0.15) {#3};
+        \node[below,font=\small] at (12,-0.15) {#4};
+      \end{tikzpicture}
+    \end{minipage}
+  \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries NASA-TLX 量表}
+\end{center}
+
+\vspace{2mm}
+\begin{center}
+  \small 请在每条量表上画一条竖线，标记最符合您感受的位置。
+\end{center}
+
+\vspace{3mm}
+
+姓名：\underline{\hspace{4cm}}\hfill 日期：\underline{\hspace{3cm}}
+
+\vspace{3mm}
+
+\tlxscale{脑力需求}{任务需要多少脑力活动（思考、决策、计算、记忆、搜索等）？}{非常低}{非常高}
+
+\tlxscale{体力需求}{任务需要多少体力活动（推、拉、转动、操控等）？}{非常低}{非常高}
+
+\tlxscale{时间需求}{您感受到的时间压力有多大？节奏是悠闲还是紧迫？}{非常低}{非常高}
+
+\tlxscale{绩效水平}{您认为自己在完成任务目标方面有多成功？}{非常好}{非常差}
+
+\tlxscale{努力程度}{为达到当前绩效水平，您总共付出了多少努力？}{非常低}{非常高}
+
+\tlxscale{挫败感}{任务过程中，您感到多少不安、沮丧、烦躁或压力？}{非常低}{非常高}
+
+\vfill
+\rule{\textwidth}{0.4pt}
+\begin{center}
+  \small 感谢您的参与。
+\end{center}
+
+\end{document}

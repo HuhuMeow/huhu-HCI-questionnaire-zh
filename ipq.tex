@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{tikz}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% 量表行：#1=左锚点  #2=右锚点
+% 数字在上，圆圈在下，锚点文字与圆圈同行
+\newcommand{\likertscale}[2]{%
+  \vspace{2mm}
+  \begin{center}
+    \begin{tikzpicture}[x=1.1cm]
+      % 数字行
+      \foreach \n [count=\i from 0] in {-3,-2,-1,0,+1,+2,+3} {
+        \node[font=\small] at (\i, 0.55) {$\n$};
+      }
+      % 圆圈行
+      \foreach \i in {0,1,...,6} {
+        \node[font=\normalsize] at (\i, 0) {$\bigcirc$};
+      }
+      % 左锚点（overlay 不影响 bounding box）
+      \node[anchor=east, font=\small, overlay] at (-0.45, 0) {#1};
+      % 右锚点
+      \node[anchor=west, font=\small, overlay] at (6.45, 0) {#2};
+    \end{tikzpicture}
+  \end{center}
+}
+
+\begin{document}
+
+% ===== 标题 =====
+\begin{center}
+  {\Large\bfseries Igroup 临场感问卷（IPQ）}
+\end{center}
+
+\vspace{3mm}
+
+% ===== 引导语 =====
+\noindent
+接下来您会看到一些关于刚才虚拟体验的描述，请回答每项描述是否适用于您的经历。如果问题与您使用的虚拟环境无关，请跳过它。您可以选择任何想要选择的答案，没有正确或错误的答案，只有您的意见是最重要的。
+
+\vspace{2mm}
+\noindent
+您会注意到有些问题彼此非常相似，出于统计原因，这是必要的。也请记住：回答所有这些问题只能以本次的虚拟体验为参照。
+
+\vspace{5mm}
+
+姓名：\underline{\hspace{4cm}}\hfill 日期：\underline{\hspace{3cm}}
+
+\vspace{3mm}
+\begin{center}
+  \small 请在每题的七个选项中圈选一个最符合您感受的数字。\\[1mm]
+  \small $-3$ = 左端描述，$0$ = 中性，$+3$ = 右端描述
+\end{center}
+
+% =========================================
+\vspace{3mm}
+\noindent 1.\;在虚拟环境中，我有一种``身临其境''的感觉。
+\likertscale{完全没有}{非常强烈}
+
+% =========================================
+\vspace{2mm}
+\noindent 2.\;我感觉自己好像就在虚拟空间中。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 3.\;我觉得虚拟世界包围着我。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 4.\;我觉得我只是在看图片。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 5.\;我没有感觉到自己在虚拟空间中。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 6.\;我有一种在虚拟空间中行动的感觉，而不只是在外部操控某些东西。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 7.\;在虚拟世界中，你在多大程度上注意到了真实环境？
+\likertscale{完全没注意}{非常注意}
+
+% =========================================
+\vspace{2mm}
+\noindent 8.\;我没有意识到自己真实的周围环境。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 9.\;我仍然关注着真实环境。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 10.\;我完全被虚拟世界所吸引。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 11.\;虚拟世界对您来说有多真实？
+\likertscale{完全不真实}{完全真实}
+
+% =========================================
+\vspace{2mm}
+\noindent 12.\;您在虚拟环境中的体验与真实世界的体验有多一致？
+\likertscale{完全不一致}{完全一致}
+
+% =========================================
+\vspace{2mm}
+\noindent 13.\;虚拟世界看起来更像是``亲眼所见''，而非``在屏幕上观看''。
+\likertscale{完全不同意}{完全同意}
+
+% =========================================
+\vspace{2mm}
+\noindent 14.\;虚拟世界对我来说比真实世界更加逼真。
+\likertscale{完全不同意}{完全同意}
+
+\vfill
+\rule{\textwidth}{0.4pt}
+\begin{center}
+  \small 感谢您的参与。
+\end{center}
+
+\end{document}
